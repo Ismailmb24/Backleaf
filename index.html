@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://kit.fontawesome.com/52beaa2fe3.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <title>Library Management System</title>
+</head>
+<body>
+  <div class="flex items-center bg-[#9412ed]">
+    <aside class="flex flex-col gap-10 p-5 bg-[#9412ed] h-screen min-w-[300px]">
+      <div class="flex items-center gap-3 px-5">
+        <i class="fa-solid fa-box-archive text-4xl text-[#ed12d9]"></i>
+        <div class="text-xl text-white font-bold">Library <br> Management</div>
+      </div>
+
+      <nav class="flex flex-col gap-5">
+        <a class="inline-flex items-center gap-5 text-sm px-5 py-3 rounded-xl hover:bg-[#a941f1] transition-all duration-300 text-white data-[status=true]:bg-[#a941f1]" 
+        href="/dashboard" 
+        data-link>
+          <i class="fa-solid fa-house"></i>
+          Dashboard
+        </a>
+        <a class="inline-flex items-center gap-5 text-sm px-5 py-3 rounded-xl hover:bg-[#a941f1] transition-all duration-300 text-white data-[status=true]:bg-[#a941f1]" 
+        href="/books" 
+        data-link>
+          <i class="fa-solid fa-book"></i>
+          Books
+        </a>
+        <a class="inline-flex items-center gap-5 text-sm px-5 py-3 rounded-xl hover:bg-[#a941f1] transition-all duration-300 text-white data-[status=true]:bg-[#a941f1]" 
+        href="/members" 
+        data-link>
+          <i class="fa-solid fa-users"></i>
+          Members
+        </a>
+        <a class="inline-flex items-center gap-5 text-sm px-5 py-3 rounded-xl hover:bg-[#a941f1] transition-all duration-300 text-white data-[status=true]:bg-[#a941f1]" 
+        href="/loans" 
+        data-link>
+          <i class="fa-solid fa-hand-holding"></i>
+          Loans
+        </a>
+      </nav>
+    </aside>
+    <main id="content-view" class="w-full h-[98vh] bg-[#F7F9FB] rounded-xl mx-3 border-2 border-[#a941f1]"></main>
+  </div>
+
+  <script type="module" src="/src/app.js"></script>
+</body>
+</html> 
