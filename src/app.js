@@ -2,6 +2,7 @@ import { BooksController } from "./controllers/BooksController.js";
 import { DashboardController } from "./controllers/DashboardController.js";
 import { LoansController } from "./controllers/LoansView.js";
 import { MembersController } from "./controllers/MembersController.js";
+import { initDrawer } from "./drawer.js";
 import { Router } from "./router.js";
 import { BooksView } from "./views/BooksView.js";
 import { DashboardView } from "./views/DashboardView.js";
@@ -21,6 +22,8 @@ const routes = {
     "/loans": () => loansController.init(),
     "/404": () => loansController.init(),
 }
+
+initDrawer();
 
 const appRouter = new Router(routes);
 appRouter.handleRouteRender(window.location.pathname);
