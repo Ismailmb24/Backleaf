@@ -29,7 +29,6 @@ export function initDrawer() {
         sidebar.setAttribute("aria-hidden", String(!nextOpen));
         sidebar.inert = !nextOpen;
         document.body.style.overflow = nextOpen ? "hidden" : "";
-
         if (nextOpen) {
             sidebar.querySelector("a[data-link]")?.focus();
         } else if (sidebar.contains(document.activeElement)) {

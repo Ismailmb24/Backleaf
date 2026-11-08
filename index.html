@@ -5,11 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <script src="https://kit.fontawesome.com/52beaa2fe3.js" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+    @theme {
+      --color-primary: #06203B;
+      --color-secondary: #f3f1ee;
+      --color-accent: #FF5E32;
+    }
+  </style>
   <title>Library Management System</title>
 </head>
-<body class="bg-[#9412ed]">
+<body class="md:bg-primary">
   <div class="flex h-dvh flex-col md:flex-row md:items-center">
-    <header class="sticky top-0 z-20 flex h-14 items-center bg-[#9412ed] px-4 md:hidden">
+    <header class="sticky top-0 z-20 flex h-14 items-center bg-primary px-4 md:hidden">
       <button
         id="menu-toggle"
         type="button"
@@ -26,42 +33,43 @@
 
     <div
       id="drawer-backdrop"
-      class="fixed inset-0 z-30 bg-black/50 opacity-0 pointer-events-none transition-opacity duration-300 data-[open=true]:opacity-100 data-[open=true]:pointer-events-auto md:hidden"
+      class="fixed inset-0 z-30 bg-gray-500/20 opacity-0 pointer-events-none transition-opacity duration-300 data-[open=true]:backdrop-blur-xs data-[open=true]:opacity-100 data-[open=true]:pointer-events-auto md:hidden"
       data-open="false"
       aria-hidden="true"
     ></div>
 
+    <!--Side panel of the app-->
     <aside
       id="app-sidebar"
-      class="fixed inset-y-0 left-0 z-40 flex h-full w-[300px] max-w-[85vw] -translate-x-full flex-col gap-10 overflow-y-auto bg-[#9412ed] p-5 transition-transform duration-300 data-[open=true]:translate-x-0 md:static md:z-auto md:h-screen md:w-auto md:min-w-[300px] md:max-w-none md:translate-x-0"
+      class="fixed inset-y-0 left-0 z-40 flex h-full w-[300px] max-w-[85vw] -translate-x-full flex-col gap-10 overflow-y-auto bg-primary p-5 transition-transform duration-300 data-[open=true]:translate-x-0 md:static md:z-auto md:h-screen md:w-auto md:min-w-[300px] md:max-w-none md:translate-x-0"
       data-open="false"
       aria-hidden="true"
     >
       <div class="flex items-center gap-3 px-5">
-        <i class="fa-solid fa-box-archive text-4xl text-[#ed12d9]"></i>
+        <i class="fa-solid fa-box-archive text-4xl text-accent"></i>
         <div class="text-xl text-white font-bold">Library <br> Management</div>
       </div>
 
       <nav class="flex flex-col gap-5" aria-label="Primary navigation">
-        <a class="inline-flex items-center gap-5 text-sm px-5 py-3 rounded-xl hover:bg-[#a941f1] transition-all duration-300 text-white data-[status=true]:bg-[#a941f1]" 
+        <a class="inline-flex items-center gap-5 text-sm px-5 py-3 rounded-xl hover:bg-accent/40 transition-all duration-300 text-white data-[status=true]:bg-accent" 
         href="/dashboard" 
         data-link>
           <i class="fa-solid fa-house"></i>
           Dashboard
         </a>
-        <a class="inline-flex items-center gap-5 text-sm px-5 py-3 rounded-xl hover:bg-[#a941f1] transition-all duration-300 text-white data-[status=true]:bg-[#a941f1]" 
+        <a class="inline-flex items-center gap-5 text-sm px-5 py-3 rounded-xl hover:bg-accent/40 transition-all duration-300 text-white data-[status=true]:bg-accent" 
         href="/books" 
         data-link>
           <i class="fa-solid fa-book"></i>
           Books
         </a>
-        <a class="inline-flex items-center gap-5 text-sm px-5 py-3 rounded-xl hover:bg-[#a941f1] transition-all duration-300 text-white data-[status=true]:bg-[#a941f1]" 
+        <a class="inline-flex items-center gap-5 text-sm px-5 py-3 rounded-xl hover:bg-accent/40 transition-all duration-300 text-white data-[status=true]:bg-accent" 
         href="/members" 
         data-link>
           <i class="fa-solid fa-users"></i>
           Members
         </a>
-        <a class="inline-flex items-center gap-5 text-sm px-5 py-3 rounded-xl hover:bg-[#a941f1] transition-all duration-300 text-white data-[status=true]:bg-[#a941f1]" 
+        <a class="inline-flex items-center gap-5 text-sm px-5 py-3 rounded-xl hover:bg-accent/40 transition-all duration-300 text-white data-[status=true]:bg-accent" 
         href="/loans" 
         data-link>
           <i class="fa-solid fa-hand-holding"></i>
@@ -69,7 +77,9 @@
         </a>
       </nav>
     </aside>
-    <main id="content-view" class="m-2 min-h-0 flex-1 overflow-y-auto bg-[#F7F9FB] rounded-xl border-2 border-[#a941f1] md:m-3 md:h-[98vh]"></main>
+
+    <!--Main content of the page-->
+    <main id="content-view" class="m-2 min-h-0 flex-1 overflow-y-auto bg-[#f3f1ee] rounded-xl md:border-2 md:border-[#06203B]/50 md:m-3 md:h-[98vh]"></main>
   </div>
 
   <script type="module" src="/src/app.js"></script>

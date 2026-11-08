@@ -1,11 +1,3 @@
-// const routes = {
-//     "/dashboard": () => "<h1>Dashboard Page</h1>",
-//     "/books": () => "<h1>Books Page</h1>",
-//     "/members": () => "<h1>Members Page</h1>",
-//     "/loans": () => "<h1>Loans Page</h1>",
-//     "/404": () => "<h1>Page not found</h1>",
-// }
-
 export class Router {
     constructor(routes) {
         this.routes = routes;
