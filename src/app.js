@@ -4,6 +4,7 @@ import { LoansController } from "./controllers/LoansView.js";
 import { MembersController } from "./controllers/MembersController.js";
 import { initDrawer } from "./drawer.js";
 import { LibraryModel } from "./models/LibraryModel.js";
+import { MembersModel } from "./models/MembersModel.js";
 import { Repository } from "./repository.js";
 import { Router } from "./router.js";
 import { BooksView } from "./views/BooksView.js";
@@ -15,10 +16,14 @@ import { MembersView } from "./views/MembersView.js";
 const libraryRepository = new Repository("books");
 const libraryStateModel = await LibraryModel.create(libraryRepository);
 
+const membersRepository = new Repository("members");
+const membersStateModel = await MembersModel.create(membersRepository);
+console.log("Members state: ", membersStateModel.members);
+
 // Controller/View Initialization
 const dashboardController = new DashboardController(new DashboardView());
 const booksController = new BooksController(libraryStateModel, new BooksView());
-const membersController = new MembersController(new MembersView());
+const membersController = new MembersController(membersStateModel, new MembersView());
 const loansController = new LoansController(new LoansView());
 
 const routes = {

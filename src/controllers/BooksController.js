@@ -7,7 +7,7 @@ export class BooksController {
         // Wire callbacks once in constructor, MVC compliant
         this.view.onAddBook = this.handleAddBook.bind(this);
         this.view.onDeleteBook = this.handleDeleteBook.bind(this);
-        this.view.onAddClick = () => this.view.openAddBookDialog(this.container);
+        this.view.onAddClick = () => this.view.openAddBookDialog();
         this.view.onSearchBook = this.handleSearchBook.bind(this);
         this.view.onClearSearch = this.handleClearSearch.bind(this);
     }

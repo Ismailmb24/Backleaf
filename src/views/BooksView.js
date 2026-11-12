@@ -167,7 +167,7 @@ export class BooksView {
                 </div>
 
                 <div class="flex gap-2 justify-end">
-                    <input type="submit" value="Add Book" class="p-2 bg-primary rounded-full text-white text-center w-1/3">
+                    <input type="submit" value="Add Book" class="p-2 bg-accent rounded-full text-white text-center w-1/3">
                 </div>
             </form>
             <button id="close-btn" class="absolute top-5 right-5 cursor-pointer">

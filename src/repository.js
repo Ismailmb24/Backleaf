@@ -5,7 +5,7 @@ export class Repository {
 
     async load() {
         const data = JSON.parse(localStorage.getItem(this.storageKey));
-        return data.length ? data : null;
+        return data?.length ? data : null;
     }
 
     async save(data) {

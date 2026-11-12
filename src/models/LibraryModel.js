@@ -1,4 +1,4 @@
-import { generateId } from "../utils";
+import { generateId } from "../utils.js";
 
 export class Book {
     constructor(title, author, isbn, category, total_copies) {
@@ -26,7 +26,7 @@ export class LibraryModel {
 
     async init() {
         const data = await this.repository.load();
-        this.#books = data || [
+        this.#books = data ?? [
             { id: "1", title: 'The Metamorphosis', author: 'Franz Kafka', isbn: 1234567890, category: "Phylosophy", total_copies: 20, created_at: Date.now(), updated_at: Date.now() },
             { id: "2", title: 'Notes from Underground', author: 'Fyodor Dostoevsky', isbn: 2134567890, category: "Coding", total_copies: 50, created_at: Date.now(), updated_at: Date.now() },
             { id: "3", title: 'You Don\'t know JS', author: 'Kyle Sympsom', isbn: 1234567890, category: "JavaScript", total_copies: 20, created_at: Date.now(), updated_at: Date.now() },
@@ -43,7 +43,7 @@ export class LibraryModel {
         await libraryModel.init();
         return libraryModel;
     }
-    
+
     get books() {
         return this.#books;
     }
