@@ -1,3 +1,5 @@
+import { Member } from "../models/MembersModel.js";
+
 export class MembersController {
     constructor(model, view) {
         this.model = model;
@@ -24,7 +26,12 @@ export class MembersController {
     }
 
     async handleAddMember(member) {
-        await this.model.addMember(member);
+        // Basic validation
+        if (!member.full_name || !member.email || !member.phone) 
+            throw new Error("Missing required field");
+
+        const newMember = new Member(member.full_name, member.email, member.phone);
+        await this.model.addMember(newMember);
         this.onMembersListChange();
     }
 

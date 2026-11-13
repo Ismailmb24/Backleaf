@@ -1,5 +1,3 @@
-import { Member } from "../models/MembersModel.js";
-
 export class MembersView {
     constructor({ onAddMember, onDeleteMember, onAddBtnClick, onSearchMember, onClearSearch } = {}) {
         this.onAddMember = onAddMember;
@@ -91,13 +89,15 @@ export class MembersView {
     }
 
     _initListeners() {
-        this.container.addEventListener("click", (event) => {
+        const addMemberBtn = this.container.querySelector("#add-btn");
+        addMemberBtn.addEventListener("click", (event) => {
             const addBtn = event.target.closest("#add-btn");
             if(!addBtn) return;
             this.onAddBtnClick?.();
         });
 
-        this.container.addEventListener("click", (event) => {
+        this.displayArea
+        .addEventListener("click", (event) => {
             const deleteButton = event.target.closest(".dlt-btn");
             if (!deleteButton) return;
             
@@ -110,13 +110,13 @@ export class MembersView {
         searchForm.addEventListener("submit", async (event) => {
             event.preventDefault();
 
-            console.log("Submittin search form");
             const formData = new FormData(searchForm);
             const data = Object.fromEntries(formData);
             await this.onSearchMember(data.search);
         })
 
-        this.container.querySelector("#clear-search-btn").addEventListener("click", (event) => {
+        this.container.querySelector("#clear-search-btn")
+        .addEventListener("click", (event) => {
             this.container.querySelector("#search-input").value = "";
             event.currentTarget.classList.add("hidden");
             this.onClearSearch();
@@ -188,14 +188,8 @@ export class MembersView {
         form.addEventListener("submit", (event) => {
             event.preventDefault();
             const data = Object.fromEntries(new FormData(form));
-            // Basic validation
-            if (!data.full_name || !data.email || !data.phone) return;
-            const member = new Member(
-                data.full_name,
-                data.email,
-                data.phone,
-            );
-            this.onAddMember?.(member);
+            
+            this.onAddMember?.(data);
             closeDialog();
         });
     }

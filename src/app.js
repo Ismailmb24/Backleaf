@@ -18,7 +18,6 @@ const libraryStateModel = await LibraryModel.create(libraryRepository);
 
 const membersRepository = new Repository("members");
 const membersStateModel = await MembersModel.create(membersRepository);
-console.log("Members state: ", membersStateModel.members);
 
 // Controller/View Initialization
 const dashboardController = new DashboardController(new DashboardView());

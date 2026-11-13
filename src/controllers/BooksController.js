@@ -1,3 +1,5 @@
+import { Book } from "../models/LibraryModel.js";
+
 export class BooksController {
 
     constructor(model, view) {
@@ -29,7 +31,18 @@ export class BooksController {
     }
 
     handleAddBook(book) {
-        this.model.addBook(book);
+         // Basic validation
+        if (!book.title || !book.author) 
+            throw new Error("Missing required field");
+
+        const newBook = new Book(
+            book.title,
+            book.author,
+            book.isbn,
+            book.category,
+            Number(book.copies || 0)
+        );
+        this.model.addBook(newBook);
         this.onBookListChanged();
     }
 

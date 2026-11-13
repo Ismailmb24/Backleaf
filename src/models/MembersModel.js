@@ -29,7 +29,6 @@ export class MembersModel {
             { id: "4", full_name: 'Bob Brown', email: 'bob@example.com', phone: '555-987-6543', createdAt: Date.now() },
             { id: "5", full_name: 'Charlie Davis', email: 'charlie@example.com', phone: '555-555-5555', createdAt: Date.now() },
         ];
-        console.log("Model members: ", this.#members);
     }
 
     static async create(repository) {
@@ -48,8 +47,7 @@ export class MembersModel {
     }
 
     async addMember(member) {
-        const newMember = new Member(member.full_name, member.email, member.phone);
-        this.#members.push(newMember);
+        this.#members.push(member);
         this._commit();
     }
 

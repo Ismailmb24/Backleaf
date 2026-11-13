@@ -1,5 +1,3 @@
-import { Book } from "../models/LibraryModel.js";
-
 export class BooksView {
     constructor({ onAddBook, onDeleteBook, onAddClick, onSearchBook, onClearSearch } = {}) {
         this.onAddBook = onAddBook;
@@ -95,13 +93,15 @@ export class BooksView {
     }
 
     _initListeners() {
-        this.container.addEventListener("click", (event) => {
+        const addBookBtn = this.container.querySelector("#add-btn");
+        addBookBtn.addEventListener("click", (event) => {
             const addBtn = event.target.closest("#add-btn");
             if(!addBtn) return;
             this.onAddClick?.();
         });
 
-        this.container.addEventListener("click", (event) => {
+        this.displayArea
+        .addEventListener("click", (event) => {
             const deleteButton = event.target.closest(".dlt-btn");
             if (!deleteButton) return;
             
@@ -114,13 +114,13 @@ export class BooksView {
         searchForm.addEventListener("submit", async (event) => {
             event.preventDefault();
 
-            console.log("Submittin search form");
             const formData = new FormData(searchForm);
             const data = Object.fromEntries(formData);
             await this.onSearchBook(data.search);
         })
 
-        this.container.querySelector("#clear-search-btn").addEventListener("click", (event) => {
+        this.container.querySelector("#clear-search-btn")
+        .addEventListener("click", (event) => {
             this.container.querySelector("#search-input").value = "";
             event.currentTarget.classList.add("hidden");
             this.onClearSearch();
@@ -200,16 +200,8 @@ export class BooksView {
         form.addEventListener("submit", (event) => {
             event.preventDefault();
             const data = Object.fromEntries(new FormData(form));
-            // Basic validation
-            if (!data.title || !data.author) return;
-            const book = new Book(
-                data.title,
-                data.author,
-                data.isbn,
-                data.category,
-                Number(data.copies || 0)
-            );
-            this.onAddBook?.(book);
+
+            this.onAddBook?.(data);
             closeDialog();
         });
     }
