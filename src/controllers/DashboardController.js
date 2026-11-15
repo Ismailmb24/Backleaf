@@ -4,7 +4,7 @@ export class DashboardController {
     }
 
     init() {
-        const container = document.querySelector("#content-view");
+        const container = document.querySelector("#app");
         this.view.render(container);
     }
 }

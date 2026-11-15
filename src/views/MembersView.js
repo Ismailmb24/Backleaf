@@ -6,20 +6,20 @@ export class MembersView {
         this.onSearchMember = onSearchMember;
         this.onClearSearch = onClearSearch;
 
-        this.container = document.querySelector("#content-view");
+        this.container = document.querySelector("#app");
         this.displayArea = null;
     }
 
     renderSkeleton() {
         this.container.innerHTML = `
             <div class="max-w-7xl mx-auto pt-12 md:px-12 xl:px-5">
-                <header class="flex items-center justify-between">
+                <div class="flex items-center justify-between">
                     <h2 class="text-5xl font-semibold">Members</h2>
                     <button id="add-btn" class="p-3 px-5 rounded-full bg-accent hover:*:font-bold *:text-white inline-flex gap-3 items-center cursor-pointer">
                         <i class="fa-solid fa-plus"></i>
                         <span>Add Member</span>
                     </button>
-                </header>
+                </div>
 
                 
                 <form action="#" novalidate autocomplete="off" id="search-form">
@@ -28,9 +28,9 @@ export class MembersView {
                             <input type="text" name="search" id="search-input" class="w-full p-3 px-5 pr-16 border border-gray-400 rounded-full" placeholder="Search member" />
                             <button type="button" id="clear-search-btn" class="bg-white rounded-full w-7 h-7 text-center absolute top-3 right-7 cursor-pointer hidden"><i class="fa-solid fa-xmark"></i></button>
                         </div>
-                        <button class="bg-accent rounded-full p-3 px-7 inline-flex gap-2 items-center">
+                        <button class="bg-accent rounded-full p-3 md:px-7 inline-flex gap-2 items-center">
                             <i class="fa-solid fa-magnifying-glass text-white"></i> 
-                            <span class="text-white">Search</span>
+                            <span class="text-white hidden md:inline">Search</span>
                         </button>
                     </div>
                 </form>
@@ -74,8 +74,8 @@ export class MembersView {
                                         <td class="text-left p-4">${member.full_name}</td>
                                         <td class="text-left p-4">${member.email}</td>
                                         <td class="text-left p-4">${member.phone}</td>
-                                        <td class="text-left p-4"><button class="dlt-btn p-3 px-5 bg-red-500 rounded-xl cursor-pointer">
-                                            <i class="fa-solid fa-trash-can text-white"></i>
+                                        <td class="text-left p-4"><button class="dlt-btn p-3 px-5 rounded-xl cursor-pointer">
+                                            <i class="fa-solid fa-trash-can text-red-500"></i>
                                         </button></td>
                                     </tr>
                                 `).join("")
@@ -89,13 +89,13 @@ export class MembersView {
     }
 
     _initListeners() {
+        // Add member button click event
         const addMemberBtn = this.container.querySelector("#add-btn");
         addMemberBtn.addEventListener("click", (event) => {
-            const addBtn = event.target.closest("#add-btn");
-            if(!addBtn) return;
             this.onAddBtnClick?.();
         });
 
+        // Delete member button click event
         this.displayArea
         .addEventListener("click", (event) => {
             const deleteButton = event.target.closest(".dlt-btn");
@@ -106,6 +106,7 @@ export class MembersView {
             if (id) this.onDeleteMember?.(id);
         });
 
+        // Search form submit event
         const searchForm = this.container.querySelector("#search-form");
         searchForm.addEventListener("submit", async (event) => {
             event.preventDefault();
@@ -115,6 +116,7 @@ export class MembersView {
             await this.onSearchMember(data.search);
         })
 
+        // Clear search button click event
         this.container.querySelector("#clear-search-btn")
         .addEventListener("click", (event) => {
             this.container.querySelector("#search-input").value = "";
@@ -138,9 +140,9 @@ export class MembersView {
 
         dialog.innerHTML = `
             <div class="flex flex-col p-8 py-5 border-b border-gray-400">
-                <h2 class="text-xl font-bold">Create Book</h2>
+                <h2 class="text-xl font-bold">Create Member</h2>
             </div>
-            <form id="add-book-form" novalidate autocomplete="off" class="p-8 space-y-6">
+            <form id="add-member-form" novalidate autocomplete="off" class="p-8 space-y-6">
                 <div class="flex flex-col gap-2">
                     <label for="name-input" class="text-sm font-semibold">Full Name</label>
                     <input id="name-input" name="full_name" type="text" class="p-2 border border-gray-500 rounded-xl focus:ring focus:ring-gray-900">
@@ -168,7 +170,7 @@ export class MembersView {
         this.container.append(backdrop);
         this.container.append(dialog);
         
-        const form = dialog.querySelector("#add-book-form");
+        const form = dialog.querySelector("#add-member-form");
         const closeBtn = dialog.querySelector("#close-btn");
 
         const closeDialog = () => {

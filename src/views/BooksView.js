@@ -6,20 +6,20 @@ export class BooksView {
         this.onSearchBook = onSearchBook;
         this.onClearSearch = onClearSearch;
 
-        this.container = document.querySelector("#content-view");
+        this.container = document.querySelector("#app");
         this.displayArea = null;
     }
 
     renderSkeleton() {
         this.container.innerHTML = `
             <div class="max-w-7xl mx-auto pt-12 md:px-12 xl:px-5">
-                <header class="flex items-center justify-between">
+                <div class="flex items-center justify-between">
                     <h2 class="text-5xl font-semibold">Books</h2>
                     <button id="add-btn" class="p-3 px-5 rounded-full bg-accent hover:*:font-bold *:text-white inline-flex gap-3 items-center cursor-pointer">
                         <i class="fa-solid fa-plus"></i>
                         <span>Add Book</span>
                     </button>
-                </header>
+                </div>
 
                 
                 <form action="#" novalidate autocomplete="off" id="search-form">
@@ -28,9 +28,9 @@ export class BooksView {
                             <input type="text" name="search" id="search-input" class="w-full p-3 px-5 pr-16 border border-gray-400 rounded-full" placeholder="Search book" />
                             <button type="button" id="clear-search-btn" class="bg-white rounded-full w-7 h-7 text-center absolute top-3 right-7 cursor-pointer hidden"><i class="fa-solid fa-xmark"></i></button>
                         </div>
-                        <button class="bg-accent rounded-full p-3 px-7 inline-flex gap-2 items-center">
+                        <button class="bg-accent rounded-full p-3 md:px-7 inline-flex gap-2 items-center">
                             <i class="fa-solid fa-magnifying-glass text-white"></i> 
-                            <span class="text-white">Search</span>
+                            <span class="text-white hidden md:inline">Search</span>
                         </button>
                     </div>
                 </form>
@@ -78,8 +78,8 @@ export class BooksView {
                                         <td class="text-left p-4">${book.isbn}</td>
                                         <td class="text-left p-4">${book.category}</td>
                                         <td class="text-left p-4">${book.total_copies}</td>
-                                        <td class="text-left p-4"><button class="dlt-btn p-3 px-5 bg-red-500 rounded-xl cursor-pointer">
-                                            <i class="fa-solid fa-trash-can text-white"></i>
+                                        <td class="text-left p-4"><button class="dlt-btn p-3 px-5 rounded-xl cursor-pointer">
+                                            <i class="fa-solid fa-trash-can text-red-500"></i>
                                         </button></td>
                                     </tr>
                                 `).join("")
