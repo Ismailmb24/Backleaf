@@ -1,5 +1,4 @@
 import { debounce } from "../utils.js";
-import "../components/metricCard.js";
 
 export class LoansView {
     constructor({onAddLoan, onMarkAsReturned, onSearchLoan, onClearSearch, onAddBtnClick} = {}) {
@@ -14,26 +13,27 @@ export class LoansView {
     }
 
     renderSkeleton() {
+        document.title = "Loans - Library Management System";
         this.container.innerHTML = `
             <div class="max-w-7xl mx-auto pt-12 md:px-12 xl:px-5">
                 <div class="flex items-center justify-between">
                     <h2 class="text-5xl font-semibold">Loans</h2>
                     <button id="add-btn" class="p-3 px-5 rounded-full bg-accent hover:*:font-bold *:text-white inline-flex gap-3 items-center cursor-pointer">
-                        <i class="fa-solid fa-plus"></i>
+                        <i data-lucide="Plus"></i>
                         <span>Add Loan</span>
                     </button>
                 </div>
 
-                <div id="metric-cards" class="flex items-center gap-5 mt-16"></div>
+                <div id="metric-cards" class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-16"></div>
                 
                 <form action="#" novalidate autocomplete="off" id="search-form">
                     <div class="w-full border border-gray-400 rounded-[20px] p-5 mt-16 flex items-center gap-10 shadow-md bg-white">
                         <div class="relative w-full">
                             <input type="text" name="search" id="search-input" class="w-full p-3 px-5 pr-16 border border-gray-400 rounded-full" placeholder="Search member" />
-                            <button type="button" id="clear-search-btn" class="bg-white rounded-full w-7 h-7 text-center absolute top-3 right-7 cursor-pointer hidden"><i class="fa-solid fa-xmark"></i></button>
+                            <button type="button" id="clear-search-btn" class="bg-white rounded-full w-7 h-7 text-center absolute top-3 right-7 cursor-pointer hidden"><i data-lucide="X"></i></button>
                         </div>
                         <button class="bg-accent rounded-full p-3 md:px-7 inline-flex gap-2 items-center">
-                            <i class="fa-solid fa-magnifying-glass text-white"></i>
+                            <i data-lucide="Search" class="text-white"></i>
                             <span class="text-white hidden md:inline">Search</span>
                         </button>
                     </div>
@@ -43,6 +43,7 @@ export class LoansView {
             </div>
         `;
         this.displayArea = document.querySelector("#display-base");
+        lucide.createIcons();
     }
 
     render(loans, totalLoans = 0, activeLoans = 0, overdueLoans = 0) {
@@ -50,9 +51,9 @@ export class LoansView {
         const metricCardsContainer = this.container.querySelector("#metric-cards");
         
         metricCardsContainer.innerHTML = `
-            <metric-card title="Total Loans" value="${totalLoans}" label="All loans" icon="book" variant="dark"></metric-card>
-            <metric-card title="Active Loans" value="${activeLoans}" label="Not returned" icon="hand-coins"></metric-card>
-            <metric-card title="Overdue Loans" value="${overdueLoans}" label="Past due date" icon="clock"></metric-card>
+            <metric-card card-title="Total Loans" value="${totalLoans}" label="All loans" icon="book" variant="dark"></metric-card>
+            <metric-card card-title="Active Loans" value="${activeLoans}" label="Not returned" icon="book-open"></metric-card>
+            <metric-card card-title="Overdue Loans" value="${overdueLoans}" label="Past due date" icon="clock"></metric-card>
         `;
 
         // Show clear search button when search input got value;
@@ -65,7 +66,7 @@ export class LoansView {
                 !loans.length ? `
                     <div class="w-full h-[400px] border border-gray-500 rounded-xl flex flex-col gap-5 items-center justify-center mt-16">
                         <div>
-                            <i class="fa-solid fa-book text-5xl"></i>
+                            <i data-lucide="Book" class="w-10 h-10"></i>
                         </div>
                         <h3 class="text-2xl text-center">No loan found, add one above</h3>
                     </div>
@@ -97,7 +98,7 @@ export class LoansView {
                                         <td class="text-left p-4 py-6">${
                                             laon.returned_at ? "" : `
                                             <button class="rtn-btn rounded-xl cursor-pointer">
-                                                <i class="fa-solid fa-arrow-rotate-left text-green-500"></i>
+                                                <i data-lucide="RotateCcw" class="text-green-500"></i>
                                             </button>
                                             `
                                         }</td>
@@ -110,6 +111,7 @@ export class LoansView {
                 `
             }
         `
+        lucide.createIcons();
     }
 
     _initListeners() {
@@ -127,7 +129,6 @@ export class LoansView {
             
             const row = event.target.closest("tr");
             const id = row?.dataset.id;
-            console.log("Mark as returned clicked for loan ID: ", id);
             if (id) await this.onMarkAsReturned?.(id);
         });
 

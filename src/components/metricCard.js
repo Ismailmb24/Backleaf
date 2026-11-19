@@ -76,7 +76,7 @@ export class MetricCard extends HTMLElement {
     }
 
     static get observedAttributes() {
-        return ["title", "icon", "value", "label", "icon-color", "variant"];
+        return ["card-title", "icon", "value", "label", "icon-color", "variant"];
     }
 
     attributeChangedCallback(name, oldValue, newValue) {
@@ -96,9 +96,9 @@ export class MetricCard extends HTMLElement {
             this.valueElement.style.color = "#fff";
             this.labelElement.style.color = "#fff";
         }
-        this.titleElement.textContent = this.getAttribute("title") || "";
+        this.titleElement.textContent = this.getAttribute("card-title") || "";
         this.iconElement.setAttribute("data-lucide", this.getAttribute("icon") || "home");
-        console.log(window.lucide);
+        this.iconElement.style.color = this.getAttribute("icon-color") || "#000";
         window.lucide.createIcons({ 
             root: this.shadowRoot,
         });

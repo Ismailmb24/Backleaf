@@ -3,7 +3,6 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <script src="https://kit.fontawesome.com/52beaa2fe3.js" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <style type="text/tailwindcss">
     @theme {
@@ -46,33 +45,32 @@
       aria-hidden="true"
     >
       <div class="flex items-center gap-3 px-5">
-        <i class="fa-solid fa-box-archive text-4xl text-accent"></i>
-        <div class="text-xl text-white font-bold">Library <br> Management</div>
-        </div>
+        <img src="assets/logo-dark.png" alt="Backleaf logo" class="w-32" />
+      </div>
 
         <nav class="flex flex-col gap-5" aria-label="Primary navigation">
         <a class="inline-flex items-center gap-5 text-sm px-5 py-3 rounded-xl hover:bg-accent/40 transition-all duration-300 text-white data-[status=true]:bg-accent" 
           href="/dashboard" 
           data-link>
-            <i class="fa-solid fa-house"></i>
+            <i data-lucide="Home"></i>
             Dashboard
           </a>
         <a class="inline-flex items-center gap-5 text-sm px-5 py-3 rounded-xl hover:bg-accent/40 transition-all duration-300 text-white data-[status=true]:bg-accent" 
           href="/books" 
           data-link>
-            <i class="fa-solid fa-book"></i>
+            <i data-lucide="Book"></i>
             Books
           </a>
         <a class="inline-flex items-center gap-5 text-sm px-5 py-3 rounded-xl hover:bg-accent/40 transition-all duration-300 text-white data-[status=true]:bg-accent" 
           href="/members" 
           data-link>
-            <i class="fa-solid fa-users"></i>
+            <i data-lucide="Users"></i>
             Members
           </a>
         <a class="inline-flex items-center gap-5 text-sm px-5 py-3 rounded-xl hover:bg-accent/40 transition-all duration-300 text-white data-[status=true]:bg-accent" 
           href="/loans" 
           data-link>
-            <i class="fa-solid fa-hand-holding"></i>
+            <i data-lucide="HandCoins"></i>
             Loans
           </a>
         </nav>
@@ -82,10 +80,10 @@
     <main id="app" class="m-2 min-h-0 flex-1 overflow-y-auto bg-[#F3F3F3] rounded-xl md:border-2 md:border-[#06203B]/50 md:m-3 md:h-[98vh]"></main>
   </div>
 
+  <script type="module" src="/src/app.js"></script>
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
   <script>
     lucide.createIcons();
   </script>
-  <script type="module" src="/src/app.js"></script>
 </body>
 </html> 

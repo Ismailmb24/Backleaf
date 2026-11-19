@@ -38,4 +38,10 @@ export class DashboardModel {
 
         return overdueLoans;
     }
+
+    get recentBooks() {
+        return this.libraryModel.books
+            .sort((a, b) => b.added_at - a.added_at)
+            .slice(0, 5);
+    }
 }

@@ -21,7 +21,6 @@ export class MembersController {
     }
 
     onMembersListChange(members = this.model.members) {
-        console.log("Members: ", members);
         this.view.render(members);
     }
 

@@ -12,6 +12,8 @@ import { BooksView } from "./views/BooksView.js";
 import { DashboardView } from "./views/DashboardView.js";
 import { LoansView } from "./views/LoarnsView.js";
 import { MembersView } from "./views/MembersView.js";
+import { DashboardModel } from "./models/DashboardModel.js";
+import "./components/metricCard.js";
 
 // Core State & Storage Initialization
 const libraryRepository = new Repository("books");
@@ -23,8 +25,10 @@ const membersStateModel = await MembersModel.create(membersRepository);
 const loanRepository = new Repository("loans");
 const loansStateModel = await LoansModel.create(loanRepository, libraryStateModel, membersStateModel);
 
+const dashboardModel = new DashboardModel(loansStateModel, libraryStateModel, membersStateModel);
+
 // Controller/View Initialization
-const dashboardController = new DashboardController(new DashboardView());
+const dashboardController = new DashboardController(dashboardModel, new DashboardView());
 const booksController = new BooksController(libraryStateModel, new BooksView());
 const membersController = new MembersController(membersStateModel, new MembersView());
 const loansController = new LoansController(loansStateModel, new LoansView());

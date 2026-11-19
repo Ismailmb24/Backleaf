@@ -59,7 +59,6 @@ export class LoansController {
     
     async handleSearch(query) {
         const searchResult = await this.model.searchLoan(query);
-        console.log("Search Result: ", searchResult);
         this.onLoansListChanged(searchResult);
     }
 

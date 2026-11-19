@@ -52,7 +52,6 @@ export class BooksController {
     }
 
     handleClearSearch() {
-        console.log("Handling clear search!");
         this.onBookListChanged();
     }
 }
