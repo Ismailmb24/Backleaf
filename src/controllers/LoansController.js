@@ -36,7 +36,10 @@ export class LoansController {
     }
 
     onLoansListChanged(loans = this.model.loans) {
-        this.view.render(loans);
+        const totalLoans = loans.length;
+        const activeLoans = loans.filter((loan) => !loan.returned_at).length;
+        const overdueLoans = loans.filter((loan) => !loan.returned_at && loan.due_at < Date.now()).length;
+        this.view.render(loans, totalLoans, activeLoans, overdueLoans);
     }
 
     async handleAddLoan(loan) {

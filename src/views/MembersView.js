@@ -23,7 +23,7 @@ export class MembersView {
 
                 
                 <form action="#" novalidate autocomplete="off" id="search-form">
-                    <div class="w-full border border-gray-400 rounded-xl p-5 mt-16 flex items-center gap-10 shadow-md">
+                    <div class="w-full border border-gray-400 rounded-[20px] p-5 mt-16 flex items-center gap-10 shadow-md bg-white">
                         <div class="relative w-full">
                             <input type="text" name="search" id="search-input" class="w-full p-3 px-5 pr-16 border border-gray-400 rounded-full" placeholder="Search member" />
                             <button type="button" id="clear-search-btn" class="bg-white rounded-full w-7 h-7 text-center absolute top-3 right-7 cursor-pointer hidden"><i class="fa-solid fa-xmark"></i></button>
@@ -57,20 +57,20 @@ export class MembersView {
                         <h3 class="text-2xl text-center">No member found, add one above</h3>
                     </div>
                 ` : `
-                    <div class="my-16 border border-gray-400 rounded-xl overflow-auto">
+                    <div class="my-16 border border-gray-400 rounded-[20px] overflow-auto bg-white">
                         <table class="border-collapse w-full">
                             <thead>
-                                <tr class="border-b border-b-gray-400">
-                                    <th class="text-left p-4">Name</th>
-                                    <th class="text-left p-4">Email</th>
-                                    <th class="text-left p-4">Phone</th>
-                                    <th class="text-left p-4">Action</th>
+                                <tr class="">
+                                    <th class="text-left p-4 py-6">Name</th>
+                                    <th class="text-left p-4 py-6">Email</th>
+                                    <th class="text-left p-4 py-6">Phone</th>
+                                    <th class="text-left p-4 py-6">Action</th>
                                 </tr>
                             </thead>
                             <tbody class="member-list">
                             ${
-                                members.map((member) => `
-                                    <tr class="border-b border-b-gray-400" data-id="${member.id}">
+                                members.map((member, index) => `
+                                    <tr class="${((index + 1) % 2) !== 0 ? "bg-[#F9F9F9]" : ""}" data-id="${member.id}">
                                         <td class="text-left p-4">${member.full_name}</td>
                                         <td class="text-left p-4">${member.email}</td>
                                         <td class="text-left p-4">${member.phone}</td>

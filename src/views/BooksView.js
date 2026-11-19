@@ -23,7 +23,7 @@ export class BooksView {
 
                 
                 <form action="#" novalidate autocomplete="off" id="search-form">
-                    <div class="w-full border border-gray-400 rounded-xl p-5 mt-16 flex items-center gap-10 shadow-md">
+                    <div class="w-full border border-gray-400 rounded-[20px] p-5 mt-16 flex items-center gap-10 shadow-md bg-white">
                         <div class="relative w-full">
                             <input type="text" name="search" id="search-input" class="w-full p-3 px-5 pr-16 border border-gray-400 rounded-full" placeholder="Search book" />
                             <button type="button" id="clear-search-btn" class="bg-white rounded-full w-7 h-7 text-center absolute top-3 right-7 cursor-pointer hidden"><i class="fa-solid fa-xmark"></i></button>
@@ -50,29 +50,29 @@ export class BooksView {
         this.displayArea.innerHTML = `
             ${
                 !books.length ? `
-                    <div class="w-full h-[400px] border border-gray-500 rounded-xl flex flex-col gap-5 items-center justify-center mt-16">
+                    <div class="w-full h-[400px] border border-gray-500 rounded-[20px] flex flex-col gap-5 items-center justify-center mt-16">
                         <div>
                             <i class="fa-solid fa-book text-5xl"></i>
                         </div>
                         <h3 class="text-2xl text-center">No book found, add one above</h3>
                     </div>
                 ` : `
-                    <div class="my-16 border border-gray-400 rounded-xl overflow-auto">
+                    <div class="my-16 border border-gray-400 rounded-[20px] overflow-auto bg-white">
                         <table class="border-collapse w-full">
                             <thead>
-                                <tr class="border-b border-b-gray-400">
-                                    <th class="text-left p-4">Title</th>
-                                    <th class="text-left p-4">Author</th>
-                                    <th class="text-left p-4">ISBN</th>
-                                    <th class="text-left p-4">Category</th>
-                                    <th class="text-left p-4">Total Copies</th>
-                                    <th class="text-left p-4">Action</th>
+                                <tr class="">
+                                    <th class="text-left p-4 py-6">Title</th>
+                                    <th class="text-left p-4 py-6">Author</th>
+                                    <th class="text-left p-4 py-6">ISBN</th>
+                                    <th class="text-left p-4 py-6">Category</th>
+                                    <th class="text-left p-4 py-6">Total Copies</th>
+                                    <th class="text-left p-4 py-6">Action</th>
                                 </tr>
                             </thead>
                             <tbody class="book-list">
                             ${
-                                books.map((book) => `
-                                    <tr class="border-b border-b-gray-400" data-id="${book.id}">
+                                books.map((book, index) => `
+                                    <tr class="${((index + 1) % 2) !== 0 ? "bg-[#F9F9F9]" : ""}" data-id="${book.id}">
                                         <td class="text-left p-4">${book.title}</td>
                                         <td class="text-left p-4">${book.author}</td>
                                         <td class="text-left p-4">${book.isbn}</td>

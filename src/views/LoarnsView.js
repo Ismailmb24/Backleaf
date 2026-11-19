@@ -1,4 +1,5 @@
 import { debounce } from "../utils.js";
+import "../components/metricCard.js";
 
 export class LoansView {
     constructor({onAddLoan, onMarkAsReturned, onSearchLoan, onClearSearch, onAddBtnClick} = {}) {
@@ -23,15 +24,16 @@ export class LoansView {
                     </button>
                 </div>
 
+                <div id="metric-cards" class="flex items-center gap-5 mt-16"></div>
                 
                 <form action="#" novalidate autocomplete="off" id="search-form">
-                    <div class="w-full border border-gray-400 rounded-xl p-5 mt-16 flex items-center gap-10 shadow-md">
+                    <div class="w-full border border-gray-400 rounded-[20px] p-5 mt-16 flex items-center gap-10 shadow-md bg-white">
                         <div class="relative w-full">
                             <input type="text" name="search" id="search-input" class="w-full p-3 px-5 pr-16 border border-gray-400 rounded-full" placeholder="Search member" />
                             <button type="button" id="clear-search-btn" class="bg-white rounded-full w-7 h-7 text-center absolute top-3 right-7 cursor-pointer hidden"><i class="fa-solid fa-xmark"></i></button>
                         </div>
                         <button class="bg-accent rounded-full p-3 md:px-7 inline-flex gap-2 items-center">
-                            <i class="fa-solid fa-magnifying-glass text-white"></i> 
+                            <i class="fa-solid fa-magnifying-glass text-white"></i>
                             <span class="text-white hidden md:inline">Search</span>
                         </button>
                     </div>
@@ -43,8 +45,17 @@ export class LoansView {
         this.displayArea = document.querySelector("#display-base");
     }
 
-    render(loans) {
-         // Show clear search button when search input got value;
+    render(loans, totalLoans = 0, activeLoans = 0, overdueLoans = 0) {
+        // Render metric cards
+        const metricCardsContainer = this.container.querySelector("#metric-cards");
+        
+        metricCardsContainer.innerHTML = `
+            <metric-card title="Total Loans" value="${totalLoans}" label="All loans" icon="book" variant="dark"></metric-card>
+            <metric-card title="Active Loans" value="${activeLoans}" label="Not returned" icon="hand-coins"></metric-card>
+            <metric-card title="Overdue Loans" value="${overdueLoans}" label="Past due date" icon="clock"></metric-card>
+        `;
+
+        // Show clear search button when search input got value;
         const searchInput = this.container.querySelector("#search-input");
         const clearSearchBtn = this.container.querySelector("#clear-search-btn");
         if (searchInput.value) clearSearchBtn.classList.remove("hidden");
@@ -59,39 +70,37 @@ export class LoansView {
                         <h3 class="text-2xl text-center">No loan found, add one above</h3>
                     </div>
                 ` : `
-                    <div class="my-16 border border-gray-400 rounded-xl overflow-auto">
+                    <div class="my-16 border border-gray-400 rounded-[20px] overflow-auto bg-white">
                         <table class="border-collapse w-full">
                             <thead>
-                                <tr class="border-b border-b-gray-400">
-                                    <th class="text-left p-4">Date</th>
-                                    <th class="text-left p-4">Member</th>
-                                    <th class="text-left p-4">Book</th>
-                                    <th class="text-left p-4">Due Date</th>
-                                    <th class="text-left p-4">Status</th>
-                                    <th class="text-left p-4">Action</th>
+                                <tr class="px-5">
+                                    <th class="text-left p-4 py-6">Date</th>
+                                    <th class="text-left p-4 py-6">Member</th>
+                                    <th class="text-left p-4 py-6">Book</th>
+                                    <th class="text-left p-4 py-6">Due Date</th>
+                                    <th class="text-left p-4 py-6">Status</th>
+                                    <th class="text-left p-4 py-6">Action</th>
                                 </tr>
                             </thead>
                             <tbody class="member-list">
                             ${
-                                loans.map((laon) => `
-                                    <tr class="border-b border-b-gray-400" data-id="${laon.id}">
-                                        <td class="text-left p-4">${new Date(laon.borrowed_at).toLocaleDateString()}</td>
-                                        <td class="text-left p-4">${laon.member?.full_name || "Unknown Member"}</td>
-                                        <td class="text-left p-4">${laon.book?.title || "Unknown Book"}</td>
-                                        <td class="text-left p-4">${new Date(laon.due_at).toLocaleDateString()}</td>
-                                        <td class="text-left p-4">${
+                                loans.map((laon, index) => `
+                                    <tr class="${((index + 1) % 2) !== 0 ? "bg-[#F9F9F9]" : ""}" data-id="${laon.id}">
+                                        <td class="text-left p-4 py-6">${new Date(laon.borrowed_at).toLocaleDateString()}</td>
+                                        <td class="text-left p-4 py-6">${laon.member?.full_name || "Unknown Member"}</td>
+                                        <td class="text-left p-4 py-6">${laon.book?.title || "Unknown Book"}</td>
+                                        <td class="text-left p-4 py-6">${new Date(laon.due_at).toLocaleDateString()}</td>
+                                        <td class="text-left p-4 py-6">${
                                             laon.returned_at ? "Returned" : 
                                             laon.returned_at > Date.now() ? "Over Due" : "Not Returned"
                                         }</td>
-                                        <td class="text-left p-4">${
+                                        <td class="text-left p-4 py-6">${
                                             laon.returned_at ? "" : `
-                                            <button class="rtn-btn p-3 px-5 rounded-xl cursor-pointer">
+                                            <button class="rtn-btn rounded-xl cursor-pointer">
                                                 <i class="fa-solid fa-arrow-rotate-left text-green-500"></i>
                                             </button>
                                             `
                                         }</td>
-                                    </tr>   
-                                        </td>
                                     </tr>
                                 `).join("")
                             }

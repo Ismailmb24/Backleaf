@@ -48,40 +48,44 @@
       <div class="flex items-center gap-3 px-5">
         <i class="fa-solid fa-box-archive text-4xl text-accent"></i>
         <div class="text-xl text-white font-bold">Library <br> Management</div>
-      </div>
+        </div>
 
-      <nav class="flex flex-col gap-5" aria-label="Primary navigation">
+        <nav class="flex flex-col gap-5" aria-label="Primary navigation">
         <a class="inline-flex items-center gap-5 text-sm px-5 py-3 rounded-xl hover:bg-accent/40 transition-all duration-300 text-white data-[status=true]:bg-accent" 
-        href="/dashboard" 
-        data-link>
-          <i class="fa-solid fa-house"></i>
-          Dashboard
-        </a>
+          href="/dashboard" 
+          data-link>
+            <i class="fa-solid fa-house"></i>
+            Dashboard
+          </a>
         <a class="inline-flex items-center gap-5 text-sm px-5 py-3 rounded-xl hover:bg-accent/40 transition-all duration-300 text-white data-[status=true]:bg-accent" 
-        href="/books" 
-        data-link>
-          <i class="fa-solid fa-book"></i>
-          Books
-        </a>
+          href="/books" 
+          data-link>
+            <i class="fa-solid fa-book"></i>
+            Books
+          </a>
         <a class="inline-flex items-center gap-5 text-sm px-5 py-3 rounded-xl hover:bg-accent/40 transition-all duration-300 text-white data-[status=true]:bg-accent" 
-        href="/members" 
-        data-link>
-          <i class="fa-solid fa-users"></i>
-          Members
-        </a>
+          href="/members" 
+          data-link>
+            <i class="fa-solid fa-users"></i>
+            Members
+          </a>
         <a class="inline-flex items-center gap-5 text-sm px-5 py-3 rounded-xl hover:bg-accent/40 transition-all duration-300 text-white data-[status=true]:bg-accent" 
-        href="/loans" 
-        data-link>
-          <i class="fa-solid fa-hand-holding"></i>
-          Loans
-        </a>
-      </nav>
+          href="/loans" 
+          data-link>
+            <i class="fa-solid fa-hand-holding"></i>
+            Loans
+          </a>
+        </nav>
     </aside>
 
     <!--Main content of the page-->
-    <main id="app" class="m-2 min-h-0 flex-1 overflow-y-auto bg-[#f3f1ee] rounded-xl md:border-2 md:border-[#06203B]/50 md:m-3 md:h-[98vh]"></main>
+    <main id="app" class="m-2 min-h-0 flex-1 overflow-y-auto bg-[#F3F3F3] rounded-xl md:border-2 md:border-[#06203B]/50 md:m-3 md:h-[98vh]"></main>
   </div>
 
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <script>
+    lucide.createIcons();
+  </script>
   <script type="module" src="/src/app.js"></script>
 </body>
 </html> 
