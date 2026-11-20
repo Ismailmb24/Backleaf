@@ -4,8 +4,12 @@ export class Repository {
     } 
 
     async load() {
-        const data = JSON.parse(localStorage.getItem(this.storageKey));
-        return data?.length ? data : null;
+        try {
+            const data = JSON.parse(localStorage.getItem(this.storageKey));
+            return data?.length ? data : null;
+        } catch {
+            return null;
+        }
     }
 
     async save(data) {

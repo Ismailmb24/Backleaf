@@ -64,6 +64,6 @@ export class LibraryModel {
 
     async searchBook(query) {
         const searchResult = this.#books.filter((book) => book.title.toLowerCase().includes(query.toLowerCase()));
-        return searchResult.length ? searchResult : null;
+        return searchResult;
     }
 }

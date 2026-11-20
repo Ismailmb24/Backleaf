@@ -156,7 +156,7 @@ export class MembersView {
                 </div>
                 <div class="flex flex-col gap-2">
                     <label for="phone-input" class="text-sm font-semibold">phone.</label>
-                    <input id="phone-input" name="phone" type="number" class="p-2 border border-gray-500 rounded-xl focus:border-none focus:ring focus:ring-red-500">
+                    <input id="phone-input" name="phone" type="text" class="p-2 border border-gray-500 rounded-xl focus:border-none focus:ring focus:ring-red-500">
                 </div>
 
                 <div class="flex gap-2 justify-end">

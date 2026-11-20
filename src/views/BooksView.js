@@ -158,7 +158,7 @@ export class BooksView {
                 </div>
                 <div class="flex flex-col gap-2">
                     <label for="isbn-input" class="text-sm font-semibold">ISBN No.</label>
-                    <input id="isbn-input" name="isbn" type="number" class="p-2 border border-gray-500 rounded-xl focus:border-none focus:ring focus:ring-red-500">
+                    <input id="isbn-input" name="isbn" type="text" class="p-2 border border-gray-500 rounded-xl focus:border-none focus:ring focus:ring-red-500">
                 </div>
                 <div class="flex flex-col gap-2">
                     <label for="category-input" class="text-sm font-semibold">Category</label>

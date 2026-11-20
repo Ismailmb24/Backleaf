@@ -45,11 +45,11 @@ export class DashboardView {
                                     </tr>
                                 </thead>
                                 <tbody id="overdue-loans-list">
-                                    ${overdueLoansList.map(loan => `
+                                    ${overdueLoansList.map((loan, index) => `
                                         <tr class="${((index + 1) % 2) !== 0 ? "bg-[#F9F9F9]" : ""}">
                                             <td class="text-left p-4 px-2">${new Date(loan.borrowed_at).toLocaleDateString()}</td>
-                                            <td class="text-left p-4 px-2">${loan.member.name}</td>
-                                            <td class="text-left p-4 px-2">${loan.book.title}</td>
+                                            <td class="text-left p-4 px-2">${loan.member.full_name}</td>
+                                            <td class="text-left p-4 px-2">${loan.book?.title}</td>
                                             <td class="text-left p-4 px-2">${new Date(loan.due_at).toLocaleDateString()}</td>
                                         </tr>
                                     `).join('')}
@@ -106,9 +106,9 @@ export class DashboardView {
                             <tbody id="recent-loans-list">
                                 ${recentLoans.map((loan, index) => `
                                     <tr class="${((index + 1) % 2) !== 0 ? "bg-[#F9F9F9]" : ""}">
-                                        <td class="text-left p-4 px-2">${new Date(loan.created_at).toLocaleDateString()}</td>
-                                        <td class="text-left p-4 px-2">${loan.member.name}</td>
-                                        <td class="text-left p-4 px-2">${loan.book.title}</td>
+                                        <td class="text-left p-4 px-2">${new Date(loan.borrowed_at).toLocaleDateString()}</td>
+                                        <td class="text-left p-4 px-2">${loan.member.full_name}</td>
+                                        <td class="text-left p-4 px-2">${loan.book?.title}</td>
                                         <td class="text-left p-4 px-2">${new Date(loan.due_at).toLocaleDateString()}</td>
                                     </tr>
                                 `).join('')}

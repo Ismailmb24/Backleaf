@@ -10,7 +10,7 @@ import { Repository } from "./repository.js";
 import { Router } from "./router.js";
 import { BooksView } from "./views/BooksView.js";
 import { DashboardView } from "./views/DashboardView.js";
-import { LoansView } from "./views/LoarnsView.js";
+import { LoansView } from "./views/LoansView.js";
 import { MembersView } from "./views/MembersView.js";
 import { DashboardModel } from "./models/DashboardModel.js";
 import "./components/metricCard.js";
@@ -38,7 +38,20 @@ const routes = {
     "/books": () => booksController.init(),
     "/members": () => membersController.init(),
     "/loans": () => loansController.init(),
-    "/404": () => loansController.init(),
+    "/404": () => {
+        document.title = "404 - Library Management System";
+        document.querySelector("#app").innerHTML = `
+            <div class="max-w-7xl mx-auto pt-12 md:px-12 xl:px-5">
+                <div class="text-center py-20">
+                    <h1 class="text-6xl font-bold text-primary">404</h1>
+                    <p class="text-xl text-gray-600 mt-4">Page not found</p>
+                    <a href="/dashboard" class="mt-8 inline-block px-6 py-3 bg-accent text-white rounded-xl hover:bg-accent/90 transition-colors">
+                        Go to Dashboard
+                    </a>
+                </div>
+            </div>
+        `;
+    },
 }
 
 initDrawer();

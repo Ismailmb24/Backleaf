@@ -48,16 +48,16 @@ export class MembersModel {
 
     async addMember(member) {
         this.#members.push(member);
-        this._commit();
+        await this._commit();
     }
 
     async removeMember(id) {
         this.#members = this.#members.filter((member) => member.id !== id);
-        this._commit();
+        await this._commit();
     }
 
     async searchMember(query) {
         const searchResult = this.#members.filter((member) => member.full_name.toLowerCase().includes(query.toLowerCase()));
-        return searchResult.length ? searchResult : null;
+        return searchResult;
     }
 }

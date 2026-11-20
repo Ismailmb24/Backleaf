@@ -33,15 +33,15 @@ export class DashboardModel {
     }
 
     get overdueLoansList() {
-        const overdueLoans = this.loansModel.loans.filter((loan) => !loan.returned_at && loan.due_at < Date.now());
-        overdueLoans.sort((a, b) => a.due_at - b.due_at).slice(0, 5);
-
-        return overdueLoans;
+        return [...this.loansModel.loans]
+        .filter((loan) => !loan.returned_at && loan.due_at < Date.now())
+        .sort((a, b) => a.due_at - b.due_at)
+        .slice(0, 5);
     }
 
     get recentBooks() {
-        return this.libraryModel.books
-            .sort((a, b) => b.added_at - a.added_at)
+        return [...this.libraryModel.books]
+            .sort((a, b) => b.created_at - a.created_at)
             .slice(0, 5);
     }
 }

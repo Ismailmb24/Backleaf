@@ -77,14 +77,21 @@ export class LoansModel {
 
     async markAsReturned(id) {
         const targetLoan = this.#loans.find((loan) => loan.id == id);
+        if (!targetLoan) return;
+
         targetLoan.returned_at = Date.now();
 
         await this._commit();
     }
 
     async searchLoan(query) {
+        const q = query.toString().toLowerCase();
         const searchResult = (await this.getEnrichedLoans())
-        .filter((loan) => loan.member?.full_name?.toString().includes(query.toString()));
-        return searchResult.length ? searchResult : null;
+        .filter((loan) =>
+            loan.member?.full_name?.toString().toLowerCase().includes(q) ||
+            loan.book?.title?.toString().toLowerCase().includes(q) ||
+            String(loan.book?.isbn).toLowerCase().includes(q)
+        );
+        return searchResult;
     }
 }
