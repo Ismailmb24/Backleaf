@@ -1,3 +1,5 @@
+import { createIcons, Plus, Search, Trash2 } from "lucide";
+
 export class BooksView {
     constructor({ onAddBook, onDeleteBook, onAddClick, onSearchBook, onClearSearch } = {}) {
         this.onAddBook = onAddBook;
@@ -40,7 +42,13 @@ export class BooksView {
             </div>
         `;
         this.displayArea = document.querySelector("#display-base");
-        lucide.createIcons();
+        createIcons({
+            icons: {
+                Plus,
+                Search,
+                Trash2
+            }
+        });
     }
     
     render(books) {
@@ -92,7 +100,11 @@ export class BooksView {
                 `
             }
         `
-        lucide.createIcons();
+        createIcons({
+            icons: {
+                Trash2,
+            }
+        });
     }
 
     _initListeners() {

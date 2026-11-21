@@ -1,3 +1,5 @@
+import { createIcons, Clock, Book, HandCoins, Users } from "lucide";
+
 export class DashboardView {
     constructor() {
         this.container = document.querySelector("#app");
@@ -120,6 +122,13 @@ export class DashboardView {
         `;
 
         // Initialize Lucide icons after rendering the HTML
-        lucide.createIcons();
+        createIcons({
+            icons: {
+                Clock,
+                Book,
+                HandCoins,
+                Users,
+            }
+        });
     }
 }

@@ -1,3 +1,5 @@
+import { createIcons, Plus, Search, Trash2 } from "lucide";
+
 export class MembersView {
     constructor({ onAddMember, onDeleteMember, onAddBtnClick, onSearchMember, onClearSearch } = {}) {
         this.onAddMember = onAddMember;
@@ -40,7 +42,13 @@ export class MembersView {
             </div>
         `;
         this.displayArea = document.querySelector("#display-base");
-        lucide.createIcons();
+        createIcons({
+            icons: {
+                Plus,
+                Search,
+                Trash2,
+            }
+        });
     }
 
     render(members) {
@@ -88,7 +96,13 @@ export class MembersView {
                 `
             }
         `
-        lucide.createIcons();
+        createIcons({
+            icons: {
+                Plus,
+                Search,
+                Trash2,
+            }
+        });
     }
 
     _initListeners() {

@@ -1,3 +1,4 @@
+import { createIcons, Plus, RotateCcw, Search } from "lucide";
 import { debounce } from "../utils.js";
 
 export class LoansView {
@@ -43,7 +44,13 @@ export class LoansView {
             </div>
         `;
         this.displayArea = document.querySelector("#display-base");
-        lucide.createIcons();
+        createIcons({
+            icons: {
+                Plus,
+                Search,
+                RotateCcw
+            }
+        });
     }
 
     render(loans, totalLoans = 0, activeLoans = 0, overdueLoans = 0) {
@@ -110,8 +117,14 @@ export class LoansView {
                     </div>
                 `
             }
-        `
-        lucide.createIcons();
+        `;
+        createIcons({
+            icons: {
+                Plus,
+                Search,
+                RotateCcw
+            }
+        });
     }
 
     _initListeners() {

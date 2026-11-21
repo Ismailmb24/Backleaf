@@ -1,3 +1,5 @@
+import { createIcons, icons } from "lucide";
+
 const template = document.createElement("template");
 template.innerHTML = `
     <style>
@@ -99,9 +101,10 @@ export class MetricCard extends HTMLElement {
         this.titleElement.textContent = this.getAttribute("card-title") || "";
         this.iconElement.setAttribute("data-lucide", this.getAttribute("icon") || "home");
         this.iconElement.style.color = this.getAttribute("icon-color") || "#000";
-        window.lucide.createIcons({ 
+        createIcons({
             root: this.shadowRoot,
-        });
+            icons,
+        })
 
         this.valueElement.textContent = this.getAttribute("value") || "";
         this.labelElement.textContent = this.getAttribute("label") || "";
