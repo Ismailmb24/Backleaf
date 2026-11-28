@@ -1,4 +1,4 @@
-import { generateId } from "../utils.js";
+import { generateId } from "../lib/utils.js";
 
 export class Loan {
     constructor(book_id, member_id, due_at, returned_at = null) {

@@ -1,4 +1,4 @@
-import { generateId } from "../utils.js";
+import { generateId } from "../lib/utils.js";
 
 export class Member {
     constructor(full_name, email, phone) {

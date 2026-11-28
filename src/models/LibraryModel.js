@@ -1,4 +1,4 @@
-import { generateId } from "../utils.js";
+import { generateId } from "../lib/utils.js";
 
 export class Book {
     constructor(title, author, isbn, category, total_copies) {
