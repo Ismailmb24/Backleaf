@@ -9,7 +9,14 @@ export class Router {
     // Resolves paths and activates controllers
     handleRouteRender(path) {
         const routePath = path === "/" ? "/dashboard" : path;
-        const render = this.routes[routePath] ?? this.routes["/404"];
+        console.log("Render: ", this.routes[routePath]?.render);
+        const render = this.routes[routePath]?.render ?? this.routes["/404"].render;
+        const layout = this.routes[routePath]?.layout ?? this.routes["/404"].layout;
+        // Check for route guard and execute it if present
+        if(this.routes[routePath]?.guard && !this.routes[routePath].guard()) return;
+
+        // Apply the layout
+        this._applyLayout(layout);
 
         // Resolves paths and activates controllers
         Array.from(document.querySelectorAll("a[data-link]")).forEach(link => {
@@ -23,6 +30,20 @@ export class Router {
     navigate(path) {
         window.history.pushState({}, "", path);
         this.handleRouteRender(path);
+    }
+
+    // Hide app layout on independent routes like login, reset-password
+    _applyLayout(layout) {
+        const sideBar = document.querySelector("#app-sidebar");
+        const header = document.querySelector("#header");
+
+        if (layout === "blank") {
+            sideBar.classList.add("hidden");
+            header.classList.add("hidden");
+        } else {
+            sideBar.classList.remove("hidden");
+            header.classList.remove("hidden");
+        }
     }
 
     // Set up listeners for the history lifecycle event states

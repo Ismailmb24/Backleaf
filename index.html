@@ -15,7 +15,7 @@
 </head>
 <body class="md:bg-primary">
   <div class="flex h-dvh flex-col md:flex-row md:items-center">
-    <header class="sticky top-0 z-20 flex h-14 items-center bg-primary px-4 md:hidden">
+    <header id="header" class="sticky top-0 z-20 flex h-14 items-center bg-primary px-4 md:hidden">
       <button
         id="menu-toggle"
         type="button"
@@ -47,33 +47,41 @@
       <div class="flex items-center gap-3 px-5">
         <img src="public/logo-dark.png" alt="Backleaf logo" class="w-32" />
       </div>
-
+      <div class="flex flex-1 flex-col justify-between gap-10">
         <nav class="flex flex-col gap-5" aria-label="Primary navigation">
-        <a class="inline-flex items-center gap-5 text-sm px-5 py-3 rounded-xl hover:bg-accent/40 transition-all duration-300 text-white data-[status=true]:bg-accent" 
-          href="/dashboard" 
-          data-link>
-            <i data-lucide="Home"></i>
-            Dashboard
+          <a class="inline-flex items-center gap-5 text-sm px-5 py-3 rounded-xl hover:bg-accent/40 transition-all duration-300 text-white data-[status=true]:bg-accent" 
+            href="/dashboard" 
+            data-link>
+              <i data-lucide="Home"></i>
+              Dashboard
           </a>
-        <a class="inline-flex items-center gap-5 text-sm px-5 py-3 rounded-xl hover:bg-accent/40 transition-all duration-300 text-white data-[status=true]:bg-accent" 
-          href="/books" 
-          data-link>
-            <i data-lucide="Book"></i>
-            Books
+          <a class="inline-flex items-center gap-5 text-sm px-5 py-3 rounded-xl hover:bg-accent/40 transition-all duration-300 text-white data-[status=true]:bg-accent" 
+            href="/books" 
+            data-link>
+              <i data-lucide="Book"></i>
+              Books
           </a>
-        <a class="inline-flex items-center gap-5 text-sm px-5 py-3 rounded-xl hover:bg-accent/40 transition-all duration-300 text-white data-[status=true]:bg-accent" 
-          href="/members" 
-          data-link>
-            <i data-lucide="Users"></i>
-            Members
+          <a class="inline-flex items-center gap-5 text-sm px-5 py-3 rounded-xl hover:bg-accent/40 transition-all duration-300 text-white data-[status=true]:bg-accent" 
+            href="/members" 
+            data-link>
+              <i data-lucide="Users"></i>
+              Members
           </a>
-        <a class="inline-flex items-center gap-5 text-sm px-5 py-3 rounded-xl hover:bg-accent/40 transition-all duration-300 text-white data-[status=true]:bg-accent" 
-          href="/loans" 
-          data-link>
-            <i data-lucide="HandCoins"></i>
-            Loans
+          <a class="inline-flex items-center gap-5 text-sm px-5 py-3 rounded-xl hover:bg-accent/40 transition-all duration-300 text-white data-[status=true]:bg-accent" 
+            href="/loans" 
+            data-link>
+              <i data-lucide="HandCoins"></i>
+              Loans
           </a>
         </nav>
+
+        <div class="rounded-xl flex items-center gap-10">
+          <button id="logout-button" class="flex items-center gap-5 w-full px-4 py-3 text-white bg-gray-800 rounded-md hover:bg-accent/40 focus:outline-none focus:ring focus:ring-indigo-200">
+            <i data-lucide="LogOut"></i>
+            <p>Logout</p>
+          </button>
+        </div>
+      </div>
     </aside>
 
     <!--Main content of the page-->

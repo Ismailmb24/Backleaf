@@ -14,10 +14,16 @@ import { LoansView } from "./views/LoansView.js";
 import { MembersView } from "./views/MembersView.js";
 import { DashboardModel } from "./models/DashboardModel.js";
 import "./components/metricCard.js";
+import { AuthController } from "./controllers/AuthController.js";
+import { LoginView } from "./views/LoginView.js";
+import { ForgotPasswordView } from "./views/ForgotPasswordView.js";
+import { ResetPasswordView } from "./views/ResetPasswordView.js";
+import supabase from "./lib/supabase.js";
 
 // Core State & Storage Initialization
 const libraryRepository = new Repository("books");
 const libraryStateModel = await LibraryModel.create(libraryRepository);
+console.log("Library State Model:", libraryStateModel.books);
 
 const membersRepository = new Repository("members");
 const membersStateModel = await MembersModel.create(membersRepository);
@@ -28,17 +34,41 @@ const loansStateModel = await LoansModel.create(loanRepository, libraryStateMode
 const dashboardModel = new DashboardModel(loansStateModel, libraryStateModel, membersStateModel);
 
 // Controller/View Initialization
-const dashboardController = new DashboardController(dashboardModel, new DashboardView());
-const booksController = new BooksController(libraryStateModel, new BooksView());
-const membersController = new MembersController(membersStateModel, new MembersView());
-const loansController = new LoansController(loansStateModel, new LoansView());
+const dashboardController =
+new DashboardController(dashboardModel, new DashboardView());
+
+const booksController = 
+new BooksController(libraryStateModel, new BooksView());
+
+const membersController = 
+new MembersController(membersStateModel, new MembersView());
+
+const loansController = 
+new LoansController(loansStateModel, new LoansView());
+const authController = new AuthController(
+    new LoginView(),
+    new ForgotPasswordView(),
+    new ResetPasswordView()
+)
+
+// Routing Configuration
+
+// Routes guard function to check if the user is authenticated
+const requireAuth = async (route) => {
+    const session = await authController.getSession();
+    if (!session) {
+        authController.onUnauthenticated();
+        return false; // Prevent navigation to the protected route
+    }
+    return true; // Allow navigation to the protected route
+};
 
 const routes = {
-    "/dashboard": () => dashboardController.init(),
-    "/books": () => booksController.init(),
-    "/members": () => membersController.init(),
-    "/loans": () => loansController.init(),
-    "/404": () => {
+    "/dashboard": { guard: requireAuth, layout: "app", render: () => dashboardController.init() },
+    "/books": { guard: requireAuth, layout: "app", render: () => booksController.init() },
+    "/members": { guard: requireAuth, layout: "app", render: () => membersController.init() },
+    "/loans": { guard: requireAuth, layout: "app", render: () => loansController.init() },
+    "/404": { layout: "blank", render: () => {
         document.title = "404 - Library Management System";
         document.querySelector("#app").innerHTML = `
             <div class="max-w-7xl mx-auto pt-12 md:px-12 xl:px-5">
@@ -51,10 +81,29 @@ const routes = {
                 </div>
             </div>
         `;
-    },
-}
+    }},
+    "/login": { layout: "blank", render: () => authController.initLogin() },
+    "/forgot-password": { layout: "blank", render: () => authController.initForgotPassword() },
+    "/reset-password": { layout: "blank", render: () => authController.initResetPassword() },
+};
 
-initDrawer();
-
+// Initialize Router and handle the current route
 const appRouter = new Router(routes);
 appRouter.handleRouteRender(window.location.pathname);
+
+// Initialize Drawer for mobile navigation and other UI components
+initDrawer();
+
+// Logout button functionality
+const logoutButton = document.getElementById("logout-button");
+if (logoutButton) {
+    logoutButton.addEventListener("click", async () => {
+        try {
+            const { error } = await supabase.auth.signOut();
+            if (error) throw error;
+            window.location.href = "/login";
+        } catch (error) {
+            console.error("Logout failed:", error);
+        }
+    });
+}
