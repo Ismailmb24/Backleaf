@@ -25,8 +25,7 @@ const libraryRepository = new Repository("books");
 const libraryStateModel = await LibraryModel.create(libraryRepository);
 console.log("Library State Model:", libraryStateModel.books);
 
-const membersRepository = new Repository("members");
-const membersStateModel = await MembersModel.create(membersRepository);
+const membersStateModel = await MembersModel.create();
 
 const loanRepository = new Repository("loans");
 const loansStateModel = await LoansModel.create(loanRepository, libraryStateModel, membersStateModel);

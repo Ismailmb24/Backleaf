@@ -1,0 +1,2 @@
+ALTER TABLE public.members
+ADD COLUMN archived_at TIMESTAMPTZ DEFAULT NULL;

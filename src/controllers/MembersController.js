@@ -7,7 +7,7 @@ export class MembersController {
 
         // set handlers to the view
         this.view.onAddMember = this.handleAddMember.bind(this);
-        this.view.onDeleteMember = this.handleDeleteMember.bind(this);
+        this.view.onDeleteMember = this.handleArchiveMember.bind(this);
         this.view.onSearchMember = this.handleSearch.bind(this);
         this.view.onClearSearch = this.handleClearSearch.bind(this);
         this.view.onAddBtnClick = () => this.view.openAddMemberDialog();
@@ -21,7 +21,8 @@ export class MembersController {
     }
 
     onMembersListChange(members = this.model.members) {
-        this.view.render(members);
+        const activeMembers = members.filter(member => !member.archived_at);
+        this.view.render(activeMembers);
     }
 
     async handleAddMember(member) {
@@ -34,8 +35,8 @@ export class MembersController {
         this.onMembersListChange();
     }
 
-    async handleDeleteMember(id) {
-        await this.model.removeMember(id);
+    async handleArchiveMember(id) {
+        await this.model.archiveMember(id);
         this.onMembersListChange();
     }
 

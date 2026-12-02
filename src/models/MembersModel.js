@@ -1,40 +1,33 @@
-import { generateId } from "../lib/utils.js";
+import supabase from "../lib/supabase.js";
 
 export class Member {
     constructor(full_name, email, phone) {
-        this.id = this.getId();
         this.full_name = full_name;
         this.email = email;
         this.phone = phone;
-        this.createdAt = Date.now();
-    }
-
-    getId () {
-        return generateId("MEM");
     }
 }
 
 export class MembersModel {
     #members;
-    constructor(repository) {
-        this.repository = repository;
+
+    constructor() {
     }
 
     async init() {
-        const data = await this.repository.load();
-        this.#members = data ?? [
-            { id: "1", full_name: 'John Doe', email: 'john@example.com', phone: '123-456-7890', createdAt: Date.now() },
-            { id: "2", full_name: 'Jane Smith', email: 'jane@example.com', phone: '987-654-3210', createdAt: Date.now() },
-            { id: "3", full_name: 'Alice Johnson', email: 'alice@example.com', phone: '555-123-4567', createdAt: Date.now() },
-            { id: "4", full_name: 'Bob Brown', email: 'bob@example.com', phone: '555-987-6543', createdAt: Date.now() },
-            { id: "5", full_name: 'Charlie Davis', email: 'charlie@example.com', phone: '555-555-5555', createdAt: Date.now() },
-        ];
+        const { data, error } = await supabase
+            .from("members")
+            .select()
+            .is("archived_at", null)
+            .order("created_at", { ascending: false });
+
+        if (error) throw error;
+        this.#members = data ?? [];
     }
 
-    static async create(repository) {
-        const membersModel = new MembersModel(repository);
+    static async create() {
+        const membersModel = new MembersModel();
         await membersModel.init();
-
         return membersModel;
     }
 
@@ -42,22 +35,39 @@ export class MembersModel {
         return this.#members;
     }
 
-    async _commit() {
-        await this.repository.save(this.#members);
-    }
-
     async addMember(member) {
-        this.#members.push(member);
-        await this._commit();
+        const { data, error } = await supabase
+            .from("members")
+            .insert(member)
+            .select();
+
+        if (error) throw error;
+        this.#members.unshift(data[0]);
     }
 
-    async removeMember(id) {
-        this.#members = this.#members.filter((member) => member.id !== id);
-        await this._commit();
+    async archiveMember(id) {
+        const { data, error } = await supabase
+            .from("members")
+            .update({ archived_at: new Date().toISOString() })
+            .eq("id", id)
+            .select();
+
+        if (error) throw error;
+
+        const memberIndex = this.#members.findIndex(member => member.id === id);
+        if (memberIndex !== -1) {
+            this.#members[memberIndex].archived_at = data[0].archived_at;
+        }
     }
 
     async searchMember(query) {
-        const searchResult = this.#members.filter((member) => member.full_name.toLowerCase().includes(query.toLowerCase()));
-        return searchResult;
+        const { data, error } = await supabase
+            .from("members")
+            .select()
+            .is("archived_at", null)
+            .ilike("full_name", `%${query}%`);
+
+        if (error) throw error;
+        return data;
     }
 }

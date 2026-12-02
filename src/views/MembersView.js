@@ -1,4 +1,4 @@
-import { createIcons, Plus, Search, Trash2 } from "lucide";
+import { createIcons, Plus, Search, Trash2, X } from "lucide";
 
 export class MembersView {
     constructor({ onAddMember, onDeleteMember, onAddBtnClick, onSearchMember, onClearSearch } = {}) {
@@ -29,7 +29,9 @@ export class MembersView {
                     <div class="w-full border border-gray-400 rounded-[20px] p-5 mt-16 flex items-center gap-10 shadow-md bg-white">
                         <div class="relative w-full">
                             <input type="text" name="search" id="search-input" class="w-full p-3 px-5 pr-16 border border-gray-400 rounded-full" placeholder="Search member" />
-                            <button type="button" id="clear-search-btn" class="bg-white rounded-full w-7 h-7 text-center absolute top-3 right-7 cursor-pointer hidden"><i data-lucide="X"></i></button>
+                            <button type="button" id="clear-search-btn" class="bg-white rounded-full w-7 h-7 text-center absolute top-3 right-7 cursor-pointer hidden">
+                                <i data-lucide="X"></i>
+                            </button>
                         </div>
                         <button class="bg-accent rounded-full p-3 md:px-7 inline-flex gap-2 items-center">
                             <i data-lucide="Search" class="text-white"></i> 
@@ -47,6 +49,7 @@ export class MembersView {
                 Plus,
                 Search,
                 Trash2,
+                X
             }
         });
     }
@@ -114,13 +117,13 @@ export class MembersView {
 
         // Delete member button click event
         this.displayArea
-        .addEventListener("click", (event) => {
+        .addEventListener("click", async (event) => {
             const deleteButton = event.target.closest(".dlt-btn");
             if (!deleteButton) return;
             
             const row = event.target.closest("tr");
             const id = row?.dataset.id;
-            if (id) this.onDeleteMember?.(id);
+            if (id) await this.onDeleteMember?.(id);
         });
 
         // Search form submit event
