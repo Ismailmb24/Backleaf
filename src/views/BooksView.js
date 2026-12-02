@@ -1,4 +1,4 @@
-import { createIcons, Plus, Search, Trash2 } from "lucide";
+import { Trash2, createIcons, Plus, Search, X} from "lucide";
 
 export class BooksView {
     constructor({ onAddBook, onDeleteBook, onAddClick, onSearchBook, onClearSearch } = {}) {
@@ -29,7 +29,9 @@ export class BooksView {
                     <div class="w-full border border-gray-400 rounded-[20px] p-5 mt-16 flex items-center gap-10 shadow-md bg-white">
                         <div class="relative w-full">
                             <input type="text" name="search" id="search-input" class="w-full p-3 px-5 pr-16 border border-gray-400 rounded-full" placeholder="Search book" />
-                            <button type="button" id="clear-search-btn" class="bg-white rounded-full w-7 h-7 text-center absolute top-3 right-7 cursor-pointer hidden"><i data-lucide="X"></i></button>
+                            <button type="button" id="clear-search-btn" class="bg-white rounded-full w-7 h-7 text-center absolute top-3 right-7 cursor-pointer hidden">
+                                <i data-lucide="X"></i>
+                            </button>
                         </div>
                         <button class="bg-accent rounded-full p-3 md:px-7 inline-flex gap-2 items-center">
                             <i data-lucide="Search" class="text-white"></i> 
@@ -46,7 +48,7 @@ export class BooksView {
             icons: {
                 Plus,
                 Search,
-                Trash2
+                X
             }
         });
     }
@@ -116,30 +118,31 @@ export class BooksView {
         });
 
         this.displayArea
-        .addEventListener("click", (event) => {
+        .addEventListener("click", async (event) => {
             const deleteButton = event.target.closest(".dlt-btn");
             if (!deleteButton) return;
             
             const row = event.target.closest("tr");
             const id = row?.dataset.id;
-            if (id) this.onDeleteBook?.(id);
+            if (id) await this.onDeleteBook?.(id);
         });
 
         const searchForm = this.container.querySelector("#search-form");
+        console.log("Search Form: ", searchForm);
         searchForm.addEventListener("submit", async (event) => {
             event.preventDefault();
 
             const formData = new FormData(searchForm);
             const data = Object.fromEntries(formData);
             await this.onSearchBook(data.search);
-        })
+        });
 
         this.container.querySelector("#clear-search-btn")
         .addEventListener("click", (event) => {
             this.container.querySelector("#search-input").value = "";
             event.currentTarget.classList.add("hidden");
             this.onClearSearch();
-        }, false)
+        }, false);
     }
 
     openAddBookDialog() {
@@ -212,11 +215,11 @@ export class BooksView {
         backdrop.addEventListener("click", closeDialog);
         closeBtn.addEventListener("click", closeDialog);
 
-        form.addEventListener("submit", (event) => {
+        form.addEventListener("submit", async (event) => {
             event.preventDefault();
             const data = Object.fromEntries(new FormData(form));
 
-            this.onAddBook?.(data);
+            await this.onAddBook?.(data);
             closeDialog();
         });
     }

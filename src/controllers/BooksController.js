@@ -8,7 +8,7 @@ export class BooksController {
         
         // Wire callbacks once in constructor, MVC compliant
         this.view.onAddBook = this.handleAddBook.bind(this);
-        this.view.onDeleteBook = this.handleDeleteBook.bind(this);
+        this.view.onArchiveBook = this.handleArchiveBook.bind(this);
         this.view.onAddClick = () => this.view.openAddBookDialog();
         this.view.onSearchBook = this.handleSearchBook.bind(this);
         this.view.onClearSearch = this.handleClearSearch.bind(this);
@@ -22,15 +22,16 @@ export class BooksController {
     }
 
     onBookListChanged(bookData = this.model.books) {
-        this.view.render(bookData);
+        const activeBooks = bookData.filter(book => !book.archived_at);
+        this.view.render(activeBooks);
     }
 
-    handleDeleteBook(id) {
-        this.model.removeBook(id);
+    async handleArchiveBook(id) {
+        await this.model.archiveBook(id);
         this.onBookListChanged();
     }
 
-    handleAddBook(book) {
+    async handleAddBook(book) {
          // Basic validation
         if (!book.title || !book.author) 
             throw new Error("Missing required field");
@@ -42,7 +43,7 @@ export class BooksController {
             book.category,
             Number(book.copies || 0)
         );
-        this.model.addBook(newBook);
+        await this.model.addBook(newBook);
         this.onBookListChanged();
     }
 

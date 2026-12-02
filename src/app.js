@@ -107,3 +107,5 @@ if (logoutButton) {
         }
     });
 }
+
+console.log("Is Auth: ", await supabase.auth.getUser());

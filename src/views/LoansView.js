@@ -1,5 +1,5 @@
 import { createIcons, Plus, RotateCcw, Search } from "lucide";
-import { debounce } from "../utils.js";
+import { debounce } from "../lib/utils.js";
 
 export class LoansView {
     constructor({onAddLoan, onMarkAsReturned, onSearchLoan, onClearSearch, onAddBtnClick} = {}) {

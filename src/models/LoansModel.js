@@ -54,8 +54,8 @@ export class LoansModel {
         const books = this.libraryModel.books;
         const members = this.membersModel.members;
 
-        const bookMap = new Map(books.map(book => [book.id, book]));
-        const memberMap = new Map(members.map(member => [member.id, member]));
+        const bookMap = new Map(books?.map(book => [book.id, book]));
+        const memberMap = new Map(members?.map(member => [member.id, member]));
 
         const enrichedLoans = loans.map(loan => ({
             ...loan,

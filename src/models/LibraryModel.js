@@ -1,45 +1,30 @@
-import { generateId } from "../lib/utils.js";
+import supabase from "../lib/supabase.js";
 
 export class Book {
     constructor(title, author, isbn, category, total_copies) {
-        this.id = this.getId();
         this.title = title;
         this.author = author;
         this.isbn = isbn;
         this.category = category;
         this.total_copies = total_copies;
-        this.created_at = Date.now();
-        this.updated_at = Date.now();
-    }
-
-    getId () {
-        return generateId("BK");
     }
 }
 
 export class LibraryModel {
     #books;
 
-    constructor(repository) {
-        this.repository = repository;
-    }
-
     async init() {
-        const data = await this.repository.load();
-        this.#books = data ?? [
-            { id: "1", title: 'The Metamorphosis', author: 'Franz Kafka', isbn: 1234567890, category: "Phylosophy", total_copies: 20, created_at: Date.now(), updated_at: Date.now() },
-            { id: "2", title: 'Notes from Underground', author: 'Fyodor Dostoevsky', isbn: 2134567890, category: "Coding", total_copies: 50, created_at: Date.now(), updated_at: Date.now() },
-            { id: "3", title: 'You Don\'t know JS', author: 'Kyle Sympsom', isbn: 1234567890, category: "JavaScript", total_copies: 20, created_at: Date.now(), updated_at: Date.now() },
-            { id: "4", title: 'Notes from Underground', author: 'Fyodor Dostoevsky', isbn: 2134567890, category: "Coding", total_copies: 50, created_at: Date.now(), updated_at: Date.now() },
-            { id: "5", title: 'The Metamorphosis', author: 'Franz Kafka', isbn: 1234567890, category: "Phylosophy", total_copies: 20, created_at: Date.now(), updated_at: Date.now() },
-            { id: "6", title: 'Notes from Underground', author: 'Fyodor Dostoevsky', isbn: 2134567890, category: "Coding", total_copies: 50, created_at: Date.now(), updated_at: Date.now() },
-            { id: "7", title: 'You Don\'t know JS', author: 'Kyle Sympsom', isbn: 1234567890, category: "JavaScript", total_copies: 20, created_at: Date.now(), updated_at: Date.now() },
-            { id: "8", title: 'Notes from Underground', author: 'Fyodor Dostoevsky', isbn: 2134567890, category: "Coding", total_copies: 50, created_at: Date.now(), updated_at: Date.now() }
-        ];
+        const {data, error} = await supabase.from("books")
+        .select()
+        .is("archived_at", null)
+        .order("created_at", { ascending: false });
+
+        if (error) throw error;
+        this.#books = data ?? [];
     }
 
-    static async create(repository) {
-        const libraryModel = new LibraryModel(repository);
+    static async create() {
+        const libraryModel = new LibraryModel();
         await libraryModel.init();
         return libraryModel;
     }
@@ -48,22 +33,38 @@ export class LibraryModel {
         return this.#books;
     }
 
-    async _commit() {
-        await this.repository.save(this.#books);
-    }
-
     async addBook(book) {
-        this.#books.push(book);
-        await this._commit();
+        const { data, error } = await supabase.from("books").insert(book).select();
+        console.log("Book Data: ", data);
+        console.log("Book Error: ", error);
+
+        if (error) throw error;
+        this.#books.unshift(data[0]);
     }
 
-    async removeBook(id) {
-        this.#books = this.#books.filter((book) => book.id !== id);
-        await this._commit();
+    async archiveBook(id) {
+        console.log("Archiving book with ID:", id);
+        const {data, error} = await supabase.from("books").update({ archived_at: new Date().toISOString() }).eq("id", id).select();
+        if (error) {
+            console.error("Error archiving book:", error);
+            throw error;
+        } else {
+            console.log("Book archived:", data);
+            // Update the local state to reflect the change
+            const bookIndex = this.#books.findIndex(book => book.id === id);
+            if (bookIndex !== -1) {
+                this.#books[bookIndex].archived_at = data[0].archived_at;
+            }
+        }
     }
 
     async searchBook(query) {
-        const searchResult = this.#books.filter((book) => book.title.toLowerCase().includes(query.toLowerCase()));
-        return searchResult;
+        const { data, error } = await supabase
+            .from("books")
+            .select()
+            .is("archived_at", null)
+            .ilike("title", `%${query}%`);
+        if (error) throw error;
+        return data;
     }
 }
