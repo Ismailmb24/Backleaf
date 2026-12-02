@@ -6,7 +6,6 @@ import { initDrawer } from "./drawer.js";
 import { LibraryModel } from "./models/LibraryModel.js";
 import { LoansModel } from "./models/LoansModel.js";
 import { MembersModel } from "./models/MembersModel.js";
-import { Repository } from "./repository.js";
 import { Router } from "./router.js";
 import { BooksView } from "./views/BooksView.js";
 import { DashboardView } from "./views/DashboardView.js";
@@ -21,14 +20,12 @@ import { ResetPasswordView } from "./views/ResetPasswordView.js";
 import supabase from "./lib/supabase.js";
 
 // Core State & Storage Initialization
-const libraryRepository = new Repository("books");
-const libraryStateModel = await LibraryModel.create(libraryRepository);
+const libraryStateModel = await LibraryModel.create();
 console.log("Library State Model:", libraryStateModel.books);
 
 const membersStateModel = await MembersModel.create();
 
-const loanRepository = new Repository("loans");
-const loansStateModel = await LoansModel.create(loanRepository, libraryStateModel, membersStateModel);
+const loansStateModel = await LoansModel.create(libraryStateModel, membersStateModel);
 
 const dashboardModel = new DashboardModel(loansStateModel, libraryStateModel, membersStateModel);
 

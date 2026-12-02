@@ -100,7 +100,7 @@ export class LoansView {
                                         <td class="text-left p-4 py-6">${new Date(laon.due_at).toLocaleDateString()}</td>
                                         <td class="text-left p-4 py-6">${
                                             laon.returned_at ? "Returned" : 
-                                            laon.due_at < Date.now() ? "Over Due" : "Not Returned"
+                                            new Date(laon.due_at).getTime() < Date.now() ? "Over Due" : "Not Returned"
                                         }</td>
                                         <td class="text-left p-4 py-6">${
                                             laon.returned_at ? "" : `
