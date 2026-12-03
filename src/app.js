@@ -20,13 +20,25 @@ import { ResetPasswordView } from "./views/ResetPasswordView.js";
 import supabase from "./lib/supabase.js";
 
 // Core State & Storage Initialization
-const libraryStateModel = await LibraryModel.create();
-
-const membersStateModel = await MembersModel.create();
-
-const loansStateModel = await LoansModel.create(libraryStateModel, membersStateModel);
-
-const dashboardModel = new DashboardModel(loansStateModel, libraryStateModel, membersStateModel);
+let libraryStateModel, membersStateModel, loansStateModel, dashboardModel;
+try {
+    libraryStateModel = await LibraryModel.create();
+    membersStateModel = await MembersModel.create();
+    loansStateModel = await LoansModel.create(libraryStateModel, membersStateModel);
+    dashboardModel = new DashboardModel(loansStateModel, libraryStateModel, membersStateModel);
+} catch (error) {
+    console.error("Failed to initialize app:", error);
+    document.querySelector("#app").innerHTML = `
+        <div class="max-w-7xl mx-auto pt-20 text-center">
+            <h1 class="text-6xl font-bold text-primary">Something went wrong</h1>
+            <p class="text-xl text-gray-600 mt-4">Unable to load data. Please try again later.</p>
+            <button onclick="location.reload()" class="mt-8 inline-block px-6 py-3 bg-accent text-white rounded-xl hover:bg-accent/90 transition-colors">
+                Retry
+            </button>
+        </div>
+    `;
+    throw error;
+}
 
 // Controller/View Initialization
 const dashboardController =
