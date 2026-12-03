@@ -11,9 +11,6 @@ export class Member {
 export class MembersModel {
     #members;
 
-    constructor() {
-    }
-
     async init() {
         const { data, error } = await supabase
             .from("members")
