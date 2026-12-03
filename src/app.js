@@ -21,7 +21,6 @@ import supabase from "./lib/supabase.js";
 
 // Core State & Storage Initialization
 const libraryStateModel = await LibraryModel.create();
-console.log("Library State Model:", libraryStateModel.books);
 
 const membersStateModel = await MembersModel.create();
 
@@ -103,5 +102,3 @@ if (logoutButton) {
         }
     });
 }
-
-console.log("Is Auth: ", await supabase.auth.getUser());
