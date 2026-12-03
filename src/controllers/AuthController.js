@@ -1,4 +1,4 @@
-import supabase from "../lib/supabase";
+import supabase from "../lib/supabase.js";
 
 export class AuthController {
     constructor(loginView, forgotPasswordView, resetPasswordView) {
@@ -54,7 +54,7 @@ export class AuthController {
      
     async handleResetPassword(newPassword) {
         try {
-            const { data, error } = supabase.auth.updateUser({password: newPassword})
+            const { data, error } = await supabase.auth.updateUser({password: newPassword})
             if (error) throw error;
             
             window.location.href = "/login";
