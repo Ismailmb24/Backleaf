@@ -48,10 +48,14 @@ export class LoansModel {
                 member_id: loan.member_id,
                 due_at: new Date(loan.due_at).toISOString()
             })
-            .select();
+            .select("*, books(*), members(*)");
 
         if (error) throw error;
-        this.#loans.unshift(data[0]);
+        this.#loans.unshift({
+            ...data[0],
+            book: data[0].books ?? null,
+            member: data[0].members ?? null
+        });
     }
 
     async markAsReturned(id) {
