@@ -35,21 +35,16 @@ export class LibraryModel {
 
     async addBook(book) {
         const { data, error } = await supabase.from("books").insert(book).select();
-        console.log("Book Data: ", data);
-        console.log("Book Error: ", error);
 
         if (error) throw error;
         this.#books.unshift(data[0]);
     }
 
     async archiveBook(id) {
-        console.log("Archiving book with ID:", id);
         const {data, error} = await supabase.from("books").update({ archived_at: new Date().toISOString() }).eq("id", id).select();
         if (error) {
-            console.error("Error archiving book:", error);
             throw error;
         } else {
-            console.log("Book archived:", data);
             // Update the local state to reflect the change
             const bookIndex = this.#books.findIndex(book => book.id === id);
             if (bookIndex !== -1) {
