@@ -128,7 +128,6 @@ export class BooksView {
         });
 
         const searchForm = this.container.querySelector("#search-form");
-        console.log("Search Form: ", searchForm);
         searchForm.addEventListener("submit", async (event) => {
             event.preventDefault();
 
